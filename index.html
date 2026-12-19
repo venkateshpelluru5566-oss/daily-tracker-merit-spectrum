@@ -589,10 +589,15 @@
         scheduled_date: document.getElementById("task-date").value
       };
       const { error } = await sb.from("tasks").insert([row]);
-      if (!error) {
-        document.getElementById("task-title").value = "";
-        modal.style.display = "none";
-        await loadTasks();
+if (error) {
+  alert("Save failed: " + error.message);
+  console.error(error);
+  return;
+}
+document.getElementById("task-title").value = "";
+modal.style.display = "none";
+await loadTasks();
+
       }
     });
 
